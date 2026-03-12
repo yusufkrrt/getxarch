@@ -1,0 +1,9 @@
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/modules/{{module_name}}/controller.dart';
+
+class {{class_name}}Bindings extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<{{class_name}}Controller>({{class_name}}Controller.new);
+  }
+}

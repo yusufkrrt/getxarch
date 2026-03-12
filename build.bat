@@ -17,6 +17,7 @@ echo [OK] Brick dosyalari guncellendi.
 
 echo.
 echo GitLab push basliyor...
+setlocal enabledelayedexpansion
 
 :: Git repo yoksa baslat
 if not exist ".git" (
@@ -27,34 +28,29 @@ if not exist ".git" (
 :: Remote yoksa sor ve ekle
 git remote get-url origin >nul 2>&1
 if errorlevel 1 (
-    set /p REMOTE_URL="GitLab remote URL girin (ornek: https://gitlab.com/kullanici/repo.git): "
-    git remote add origin %REMOTE_URL%
-    echo [GIT] Remote eklendi: %REMOTE_URL%
+    set /p "REMOTE_URL=GitLab/GitHub URL girin (ornek: https://github.com/kullanici/repo.git): "
+    git remote add origin "!REMOTE_URL!"
+    if errorlevel 1 (
+        echo [HATA] Remote eklenemedi. URL'yi kontrol edin: !REMOTE_URL!
+        exit /b 1
+    )
+    echo [GIT] Remote eklendi: !REMOTE_URL!
 )
 
-:: .gitignore yoksa olustur
-if not exist ".gitignore" (
-    echo bin/getxarch.exe> .gitignore
-    echo .dart_tool/>> .gitignore
-    echo .packages>> .gitignore
-    echo pubspec.lock>> .gitignore
-    echo [GIT] .gitignore olusturuldu.
-)
-
-:: Commit mesaji al (bos birakinca otomatik mesaj kullanir)
-set /p COMMIT_MSG="Commit mesaji (bos birak = 'chore: update [tarih]'): "
-if "%COMMIT_MSG%"=="" (
-    for /f "tokens=1-3 delims=/ " %%a in ("%date%") do set TARIH=%%c-%%b-%%a
-    set COMMIT_MSG=chore: update %TARIH%
+:: Commit mesaji al
+set /p "COMMIT_MSG=Commit mesaji (bos birak = otomatik tarih): "
+if "!COMMIT_MSG!"=="" (
+    for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set DT=%%I
+    set COMMIT_MSG=chore: update !DT:~0,8!
 )
 
 git add -A
-git commit -m "%COMMIT_MSG%"
+git commit -m "!COMMIT_MSG!"
 git push -u origin HEAD
 if errorlevel 1 (
     echo [HATA] Push basarisiz. Kimlik bilgilerini kontrol edin.
     exit /b 1
 )
-echo [OK] GitLab'a push edildi.
+echo [OK] GitHub/GitLab'a push edildi.
 
 endlocal

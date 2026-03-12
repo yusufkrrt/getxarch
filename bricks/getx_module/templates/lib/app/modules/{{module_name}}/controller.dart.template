@@ -1,0 +1,68 @@
+import 'package:get/get.dart';
+{{#with_service}}
+import 'package:{{package_name}}/app/data/services/{{module_name}}_service.dart';
+{{/with_service}}
+{{#with_repository}}
+import 'package:{{package_name}}/app/data/repositories/{{module_name}}_repository.dart';
+{{/with_repository}}
+
+class {{class_name}}Controller extends GetxController {
+  final isLoading = false.obs;
+  final dataList = <dynamic>[].obs;
+  
+  {{#with_service}}
+  late final {{class_name}}Service _service;
+  {{/with_service}}
+  {{#with_repository}}
+  late final {{class_name}}Repository _repository;
+  {{/with_repository}}
+
+  @override
+  void onInit() {
+    super.onInit();
+    {{#with_service}}
+    _service = Get.find<{{class_name}}Service>();
+    {{/with_service}}
+    {{#with_repository}}
+    _repository = Get.find<{{class_name}}Repository>();
+    {{/with_repository}}
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    isLoading.value = true;
+    
+    try {
+      // TODO: Load data from service/repository
+      await Future.delayed(const Duration(seconds: 1));
+      
+      // Example data
+      dataList.addAll([
+        {'id': 1, 'name': 'Item 1'},
+        {'id': 2, 'name': 'Item 2'},
+        {'id': 3, 'name': 'Item 3'},
+      ]);
+    } catch (e) {
+      Get.snackbar('Hata', 'Veriler yüklenemedi');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> refresh() async {
+    dataList.clear();
+    await _loadData();
+  }
+
+  void addItem(Map<String, dynamic> item) {
+    dataList.add(item);
+  }
+
+  void removeItem(int index) {
+    dataList.removeAt(index);
+  }
+
+  void updateItem(int index, Map<String, dynamic> item) {
+    dataList[index] = item;
+  }
+}

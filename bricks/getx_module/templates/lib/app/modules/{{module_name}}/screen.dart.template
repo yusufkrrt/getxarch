@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/core/core.dart';
+import 'package:{{package_name}}/app/modules/{{module_name}}/controller.dart';
+import 'package:{{package_name}}/app/modules/{{module_name}}/widgets/widgets.dart';
+
+class {{class_name}}Screen extends GetView<{{class_name}}Controller> {
+  const {{class_name}}Screen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    AppSize.init(context);
+    
+    return Scaffold(
+      appBar: AppBarWidget(
+        title: '{{class_name}}',
+      ),
+      body: Obx(() => RefreshIndicator(
+        onRefresh: controller.refresh,
+        child: controller.isLoading.value
+            ? const LoadingWidget()
+            : _buildContent(),
+      )),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _showAddItemDialog,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    if (controller.dataList.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.inbox_outlined,
+              size: 80,
+              color: AppColors.textHint,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Veri bulunmuyor',
+              style: AppTextStyles.bodyText1.copyWith(
+                color: AppColors.textHint,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Yeni veri eklemek için + butonuna basın',
+              style: AppTextStyles.bodyText2.copyWith(
+                color: AppColors.textHint,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return ListView.builder(
+      padding: EdgeInsets.all(AppSize.getHorizontalPadding()),
+      itemCount: controller.dataList.length,
+      itemBuilder: (context, index) {
+        final item = controller.dataList[index];
+        return {{class_name}}ItemCard(
+          item: item,
+          onTap: () => _showItemDetails(item),
+          onEdit: () => _showEditItemDialog(item, index),
+          onDelete: () => _showDeleteConfirmDialog(index),
+        );
+      },
+    );
+  }
+
+  void _showAddItemDialog() {
+    Get.dialog(
+      {{class_name}}FormDialog(
+        onSave: (item) {
+          controller.addItem(item);
+          Get.back();
+        },
+      ),
+    );
+  }
+
+  void _showEditItemDialog(Map<String, dynamic> item, int index) {
+    Get.dialog(
+      {{class_name}}FormDialog(
+        item: item,
+        onSave: (updatedItem) {
+          controller.updateItem(index, updatedItem);
+          Get.back();
+        },
+      ),
+    );
+  }
+
+  void _showItemDetails(Map<String, dynamic> item) {
+    Get.dialog(
+      {{class_name}}DetailsDialog(
+        item: item,
+      ),
+    );
+  }
+
+  void _showDeleteConfirmDialog(int index) {
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Sil'),
+        content: const Text('Bu öğeyi silmek istediğinizden emin misiniz?'),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('İptal'),
+          ),
+          TextButton(
+            onPressed: () {
+              controller.removeItem(index);
+              Get.back();
+            },
+            child: const Text('Sil'),
+          ),
+        ],
+      ),
+    );
+  }
+}

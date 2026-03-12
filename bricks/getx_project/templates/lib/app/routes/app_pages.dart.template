@@ -1,0 +1,44 @@
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/modules/splash/bindings.dart';
+import 'package:{{package_name}}/app/modules/splash/screen.dart';
+import 'package:{{package_name}}/app/modules/login/bindings.dart';
+import 'package:{{package_name}}/app/modules/login/screen.dart';
+import 'package:{{package_name}}/app/modules/home/bindings.dart';
+import 'package:{{package_name}}/app/modules/home/screen.dart';
+import 'package:{{package_name}}/app/modules/dashboard/bindings.dart';
+import 'package:{{package_name}}/app/modules/dashboard/screen.dart';
+import 'package:{{package_name}}/app/modules/fatal_error/bindings.dart';
+import 'package:{{package_name}}/app/modules/fatal_error/screen.dart';
+import 'package:{{package_name}}/app/routes/app_paths.dart';
+
+class AppPages {
+  AppPages._();
+  
+  static final List<GetPage> pages = [
+    GetPage<void>(
+      name: AppPaths.splash,
+      page: () => const SplashScreen(),
+      binding: SplashBindings(),
+    ),
+    GetPage<void>(
+      name: AppPaths.login,
+      page: () => const LoginScreen(),
+      binding: LoginBindings(),
+    ),
+    GetPage<void>(
+      name: AppPaths.home,
+      page: () => const HomeScreen(),
+      binding: HomeBindings(),
+    ),
+    GetPage<void>(
+      name: AppPaths.dashboard,
+      page: () => const DashboardScreen(),
+      binding: DashboardBindings(),
+    ),
+    GetPage<void>(
+      name: AppPaths.fatalError,
+      page: () => const FatalErrorScreen(),
+      binding: FatalErrorBindings(),
+    ),
+  ];
+}
