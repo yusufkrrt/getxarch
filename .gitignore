@@ -1,0 +1,4 @@
+bin/getxarch.exe
+.dart_tool/
+.packages
+pubspec.lock

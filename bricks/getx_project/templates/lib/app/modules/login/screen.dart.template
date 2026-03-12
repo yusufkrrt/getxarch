@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/core/core.dart';
+import 'package:{{package_name}}/app/modules/login/controller.dart';
+
+class LoginScreen extends GetView<LoginController> {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    AppSize.init(context);
+    
+    return Scaffold(
+      body: SafeArea(
+        child: Obx(() => controller.isLoading.value
+            ? const LoadingWidget(message: 'Giriş yapılıyor...')
+            : _buildContent()),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(AppSize.getHorizontalPadding()),
+      child: Form(
+        key: controller.formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 60),
+            _buildHeader(),
+            const SizedBox(height: 48),
+            _buildLoginForm(),
+            const SizedBox(height: 24),
+            _buildLoginButton(),
+            const SizedBox(height: 16),
+            _buildForgotPassword(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Column(
+      children: [
+        Container(
+          width: 100,
+          height: 100,
+          decoration: BoxDecoration(
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Icon(
+            Icons.person,
+            size: 60,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          AppStrings.welcomeBack,
+          style: AppTextStyles.headline4.copyWith(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Devam etmek için giriş yapın',
+          style: AppTextStyles.bodyText2.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLoginForm() {
+    return Column(
+      children: [
+        AppTextField(
+          controller: controller.emailController,
+          labelText: AppStrings.email,
+          hintText: 'E-posta adresinizi girin',
+          keyboardType: TextInputType.emailAddress,
+          validator: controller.validateEmail,
+          prefixIcon: const Icon(Icons.email_outlined),
+        ),
+        const SizedBox(height: 16),
+        AppTextField(
+          controller: controller.passwordController,
+          labelText: AppStrings.password,
+          hintText: 'Şifrenizi girin',
+          obscureText: true,
+          validator: controller.validatePassword,
+          prefixIcon: const Icon(Icons.lock_outline),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLoginButton() {
+    return AppButton(
+      text: AppStrings.login,
+      onPressed: controller.login,
+      isLoading: controller.isLoading.value,
+    );
+  }
+
+  Widget _buildForgotPassword() {
+    return TextButton(
+      onPressed: () {
+        // TODO: Implement forgot password
+      },
+      child: Text(
+        AppStrings.forgotPassword,
+        style: AppTextStyles.bodyText2.copyWith(
+          color: AppColors.primary,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+}

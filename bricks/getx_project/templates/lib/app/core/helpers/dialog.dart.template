@@ -1,0 +1,87 @@
+import 'package:get/get.dart';
+
+class DialogHelper {
+  DialogHelper._();
+  
+  static void showLoading([String? message]) {
+    Get.dialog(
+      WillPopScope(
+        child: Center(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(
+                    message ?? 'Yükleniyor...',
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        onWillPop: () async => false,
+      ),
+      barrierDismissible: false,
+    );
+  }
+  
+  static void hideLoading() {
+    if (Get.isDialogOpen ?? false) {
+      Get.back();
+    }
+  }
+  
+  static void showError(String title, String message) {
+    Get.dialog(
+      AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('Tamam'),
+          ),
+        ],
+      ),
+    );
+  }
+  
+  static void showSuccess(String title, String message) {
+    Get.dialog(
+      AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('Tamam'),
+          ),
+        ],
+      ),
+    );
+  }
+  
+  static Future<bool?> showConfirm(String title, String message) async {
+    return await Get.dialog<bool>(
+      AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(false),
+            child: const Text('İptal'),
+          ),
+          TextButton(
+            onPressed: () => Get.back(true),
+            child: const Text('Evet'),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,21 @@
+import 'package:get/get.dart';
+
+class DashboardController extends GetxController {
+  final isLoading = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    isLoading.value = true;
+    await Future.delayed(const Duration(seconds: 1));
+    isLoading.value = false;
+  }
+
+  Future<void> refresh() async {
+    await _loadData();
+  }
+}

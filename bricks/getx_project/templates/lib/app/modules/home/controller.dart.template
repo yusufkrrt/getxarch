@@ -1,0 +1,32 @@
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/routes/routes.dart';
+
+class HomeController extends GetxController {
+  final isLoading = false.obs;
+  final userName = 'Kullanıcı'.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadUserData();
+  }
+
+  Future<void> _loadUserData() async {
+    // TODO: Load user data from service
+    await Future.delayed(const Duration(milliseconds: 500));
+  }
+
+  Future<void> refresh() async {
+    isLoading.value = true;
+    await _loadUserData();
+    isLoading.value = false;
+  }
+
+  void navigateToDashboard() {
+    Get.toNamed(AppPaths.dashboard);
+  }
+
+  void logout() {
+    Get.offAllNamed(AppPaths.login);
+  }
+}

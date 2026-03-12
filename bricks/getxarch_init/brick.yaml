@@ -1,0 +1,12 @@
+name: getxarch_init
+description: Full GetX architecture skeleton for Flutter projects (by Yusuf)
+version: 0.0.1
+environment:
+  mason: ">=0.1.0-dev.52 <0.1.0"
+
+vars:
+  package_name:
+    type: string
+    description: Flutter package name (pubspec.yaml'daki name değeri)
+    default: my_app
+    prompt: "Package adı nedir?"

@@ -1,0 +1,15 @@
+import 'package:get/get.dart';
+
+class FatalErrorController extends GetxController {
+  late String errorMessage;
+
+  @override
+  void onInit() {
+    super.onInit();
+    errorMessage = Get.arguments as String? ?? 'Bilinmeyen bir hata oluştu';
+  }
+
+  void retry() {
+    Get.back();
+  }
+}

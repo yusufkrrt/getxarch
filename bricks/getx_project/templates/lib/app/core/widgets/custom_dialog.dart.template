@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+class CustomDialog extends StatelessWidget {
+  final String title;
+  final String content;
+  final String? confirmText;
+  final String? cancelText;
+  final VoidCallback? onConfirm;
+  final VoidCallback? onCancel;
+  final Widget? customContent;
+
+  const CustomDialog({
+    super.key,
+    required this.title,
+    required this.content,
+    this.confirmText,
+    this.cancelText,
+    this.onConfirm,
+    this.onCancel,
+    this.customContent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    return AlertDialog(
+      title: Text(
+        title,
+        style: theme.textTheme.titleLarge,
+      ),
+      content: customContent ?? Text(content),
+      actions: [
+        if (onCancel != null)
+          TextButton(
+            onPressed: onCancel,
+            child: Text(cancelText ?? 'İptal'),
+          ),
+        if (onConfirm != null)
+          TextButton(
+            onPressed: onConfirm,
+            child: Text(confirmText ?? 'Tamam'),
+          ),
+      ],
+    );
+  }
+}

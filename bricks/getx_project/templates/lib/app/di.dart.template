@@ -1,0 +1,37 @@
+import 'package:get/get.dart';
+{{#use_get_storage}}
+import 'package:get_storage/get_storage.dart';
+{{/use_get_storage}}
+{{#use_dio}}
+import 'package:dio/dio.dart';
+{{/use_dio}}
+{{#use_connectivity_plus}}
+import 'package:connectivity_plus/connectivity_plus.dart';
+{{/use_connectivity_plus}}
+
+class DependencyInjection {
+  static Future<void> init() async {
+    // Core services
+    Get.put(LocalErrorService());
+    
+    {{#use_get_storage}}
+    // Storage
+    await GetStorage.init();
+    Get.put(CacheService());
+    {{/use_get_storage}}
+    
+    {{#use_dio}}
+    // Network
+    Get.put(Dio(BaseOptions(
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 30),
+      sendTimeout: const Duration(seconds: 30),
+    )));
+    {{/use_dio}}
+    
+    {{#use_connectivity_plus}}
+    // Connectivity
+    Get.put(Connectivity());
+    {{/use_connectivity_plus}}
+  }
+}

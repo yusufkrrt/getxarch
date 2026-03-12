@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:{{package_name}}/app/core/constants/constants.dart';
+
+class AppTheme {
+  AppTheme._();
+  
+  static ThemeData get light => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    primaryColor: AppColors.primary,
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.primary,
+      primaryContainer: AppColors.primaryDark,
+      secondary: AppColors.accent,
+      surface: AppColors.surface,
+      background: AppColors.background,
+      error: AppColors.error,
+      onPrimary: Colors.white,
+      onSecondary: Colors.white,
+      onSurface: AppColors.onSurface,
+      onBackground: AppColors.onBackground,
+      onError: Colors.white,
+    ),
+    scaffoldBackgroundColor: AppColors.background,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.primary,
+      foregroundColor: Colors.white,
+      elevation: 0,
+      centerTitle: true,
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+    ),
+    textTheme: const TextTheme(
+      displayLarge: AppTextStyles.headline1,
+      displayMedium: AppTextStyles.headline2,
+      displaySmall: AppTextStyles.headline3,
+      headlineMedium: AppTextStyles.headline4,
+      headlineSmall: AppTextStyles.headline5,
+      titleLarge: AppTextStyles.headline6,
+      titleMedium: AppTextStyles.subtitle1,
+      titleSmall: AppTextStyles.subtitle2,
+      bodyLarge: AppTextStyles.bodyText1,
+      bodyMedium: AppTextStyles.bodyText2,
+      labelLarge: AppTextStyles.button,
+      bodySmall: AppTextStyles.caption,
+      labelSmall: AppTextStyles.overline,
+    ),
+  );
+  
+  static ThemeData get dark => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    primaryColor: AppColors.primary,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.primary,
+      primaryContainer: AppColors.primaryDark,
+      secondary: AppColors.accent,
+      surface: AppColors.darkSurface,
+      background: AppColors.darkBackground,
+      error: AppColors.error,
+      onPrimary: Colors.white,
+      onSecondary: Colors.white,
+      onSurface: AppColors.darkOnSurface,
+      onBackground: AppColors.darkOnBackground,
+      onError: Colors.white,
+    ),
+    scaffoldBackgroundColor: AppColors.darkBackground,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.darkSurface,
+      foregroundColor: AppColors.darkOnSurface,
+      elevation: 0,
+      centerTitle: true,
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+    ),
+    textTheme: const TextTheme(
+      displayLarge: AppTextStyles.headline1,
+      displayMedium: AppTextStyles.headline2,
+      displaySmall: AppTextStyles.headline3,
+      headlineMedium: AppTextStyles.headline4,
+      headlineSmall: AppTextStyles.headline5,
+      titleLarge: AppTextStyles.headline6,
+      titleMedium: AppTextStyles.subtitle1,
+      titleSmall: AppTextStyles.subtitle2,
+      bodyLarge: AppTextStyles.bodyText1,
+      bodyMedium: AppTextStyles.bodyText2,
+      labelLarge: AppTextStyles.button,
+      bodySmall: AppTextStyles.caption,
+      labelSmall: AppTextStyles.overline,
+    ),
+  );
+}
+
+class AppThemeData {
+  AppThemeData._();
+  
+  static ThemeData get light => AppTheme.light;
+  static ThemeData get dark => AppTheme.dark;
+}

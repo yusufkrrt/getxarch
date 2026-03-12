@@ -1,0 +1,15 @@
+name: getxarch_module
+description: Adds a new GetX module and auto-wires routes (by Yusuf)
+version: 0.0.1
+environment:
+  mason: ">=0.1.0-dev.52 <0.1.0"
+
+vars:
+  name:
+    type: string
+    description: Modül adı (snake_case, örn. order_detail)
+    prompt: "Modül adı nedir? (snake_case)"
+  package_name:
+    type: string
+    description: Flutter package name (pubspec.yaml'daki name değeri)
+    prompt: "Package adı nedir?"

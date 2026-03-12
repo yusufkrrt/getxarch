@@ -1,0 +1,24 @@
+import 'package:get/get.dart';
+
+class LocalErrorService extends GetxService {
+  final RxList<String> _errors = <String>[].obs;
+  
+  List<String> get errors => _errors.toList();
+  
+  void addError(String error) {
+    _errors.add(error);
+    Get.log('[LocalError] $error', isError: true);
+  }
+  
+  void clearErrors() {
+    _errors.clear();
+  }
+  
+  bool hasErrors() {
+    return _errors.isNotEmpty;
+  }
+  
+  String? getLastError() {
+    return _errors.isNotEmpty ? _errors.last : null;
+  }
+}
