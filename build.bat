@@ -28,16 +28,22 @@ if not exist ".git" (
 :: Remote yoksa sor ve ekle
 git remote get-url origin >nul 2>&1
 if errorlevel 1 (
-    set /p "REMOTE_URL=GitLab/GitHub URL girin (ornek: https://github.com/kullanici/repo.git): "
-    git remote add origin "!REMOTE_URL!"
+    set /p "REMOTE_URL=GitHub URL girin (ornek: https://github.com/kullanici/repo-adi): "
+
+    :: URL sonundaki slash ve .git varsa temizle, repo adını çıkar
+    for %%F in ("!REMOTE_URL!") do set REPO_NAME=%%~nF
+
+    echo [GIT] GitHub reposu olusturuluyor: !REPO_NAME!
+    gh repo create !REPO_NAME! --public --source=. --remote=origin --push
     if errorlevel 1 (
-        echo [HATA] Remote eklenemedi. URL'yi kontrol edin: !REMOTE_URL!
+        echo [HATA] Repo olusturulamadi. 'gh auth login' ile giris yaptiginizdan emin olun.
         exit /b 1
     )
-    echo [GIT] Remote eklendi: !REMOTE_URL!
+    echo [OK] Repo olusturuldu ve push edildi.
+    goto :end
 )
 
-:: Commit mesaji al
+:: Remote zaten varsa normal commit + push yap
 set /p "COMMIT_MSG=Commit mesaji (bos birak = otomatik tarih): "
 if "!COMMIT_MSG!"=="" (
     for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set DT=%%I
@@ -46,11 +52,12 @@ if "!COMMIT_MSG!"=="" (
 
 git add -A
 git commit -m "!COMMIT_MSG!"
-git push -u origin HEAD
+git push
 if errorlevel 1 (
-    echo [HATA] Push basarisiz. Kimlik bilgilerini kontrol edin.
+    echo [HATA] Push basarisiz.
     exit /b 1
 )
-echo [OK] GitHub/GitLab'a push edildi.
+echo [OK] GitHub'a push edildi.
 
+:end
 endlocal
