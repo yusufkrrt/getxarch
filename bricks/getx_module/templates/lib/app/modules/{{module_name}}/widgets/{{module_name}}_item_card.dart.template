@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:{{package_name}}/app/core/core.dart';
+
+class {{class_name}}ItemCard extends StatelessWidget {
+  final Map<String, dynamic> item;
+  final VoidCallback? onTap;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
+  const {{class_name}}ItemCard({
+    super.key,
+    required this.item,
+    this.onTap,
+    this.onEdit,
+    this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: AppColors.primary.withOpacity(0.1),
+          child: Icon(
+            Icons.list_item,
+            color: AppColors.primary,
+          ),
+        ),
+        title: Text(
+          item['name']?.toString() ?? 'Untitled',
+          style: AppTextStyles.bodyText1.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        subtitle: Text(
+          'ID: ${item['id']?.toString() ?? 'N/A'}',
+          style: AppTextStyles.bodyText2.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (onEdit != null)
+              IconButton(
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: onEdit,
+                tooltip: 'Düzenle',
+              ),
+            if (onDelete != null)
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: onDelete,
+                tooltip: 'Sil',
+              ),
+          ],
+        ),
+        onTap: onTap,
+      ),
+    );
+  }
+}

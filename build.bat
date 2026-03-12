@@ -46,16 +46,21 @@ if errorlevel 1 (
 :: Remote zaten varsa normal commit + push yap
 set /p "COMMIT_MSG=Commit mesaji (bos birak = otomatik tarih): "
 if "!COMMIT_MSG!"=="" (
-    for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set DT=%%I
-    set COMMIT_MSG=chore: update !DT:~0,8!
+    set COMMIT_MSG=chore: update %DATE%
 )
 
 git add -A
 git commit -m "!COMMIT_MSG!"
-git push
+git push --set-upstream origin HEAD
 if errorlevel 1 (
-    echo [HATA] Push basarisiz.
-    exit /b 1
+    echo.
+    echo Remote repo bulunamadi, GitHub'da olusturuluyor...
+    for %%F in ("!CD!") do set REPO_NAME=%%~nxF
+    gh repo create !REPO_NAME! --public --source=. --remote=origin --push
+    if errorlevel 1 (
+        echo [HATA] Repo olusturulamadi.
+        exit /b 1
+    )
 )
 echo [OK] GitHub'a push edildi.
 

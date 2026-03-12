@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:{{package_name}}/app/core/core.dart';
+
+class {{class_name}}FormDialog extends StatefulWidget {
+  final Map<String, dynamic>? item;
+  final Function(Map<String, dynamic>) onSave;
+
+  const {{class_name}}FormDialog({
+    super.key,
+    this.item,
+    required this.onSave,
+  });
+
+  @override
+  State<{{class_name}}FormDialog> createState() => _{{class_name}}FormDialogState();
+}
+
+class _{{class_name}}FormDialogState extends State<{{class_name}}FormDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.item != null) {
+      _nameController.text = widget.item!['name']?.toString() ?? '';
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.item == null ? 'Yeni Öğe' : 'Öğeyi Düzenle'),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppTextField(
+              controller: _nameController,
+              labelText: 'Ad',
+              hintText: 'Öğe adını girin',
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Bu alan zorunludur';
+                }
+                return null;
+              },
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isLoading ? null : () => Get.back(),
+          child: const Text('İptal'),
+        ),
+        AppButton(
+          text: 'Kaydet',
+          onPressed: _isLoading ? null : _save,
+          isLoading: _isLoading,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isLoading = true);
+
+    try {
+      final item = {
+        'id': widget.item?['id'] ?? DateTime.now().millisecondsSinceEpoch,
+        'name': _nameController.text.trim(),
+      };
+
+      widget.onSave(item);
+    } catch (e) {
+      Get.snackbar('Hata', 'Kayıt başarısız');
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
+}

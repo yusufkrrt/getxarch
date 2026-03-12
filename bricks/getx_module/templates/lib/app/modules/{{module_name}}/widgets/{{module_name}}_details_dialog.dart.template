@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:{{package_name}}/app/core/core.dart';
+
+class {{class_name}}DetailsDialog extends StatelessWidget {
+  final Map<String, dynamic> item;
+
+  const {{class_name}}DetailsDialog({
+    super.key,
+    required this.item,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Öğe Detayları'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildDetailRow('ID:', item['id']?.toString() ?? 'N/A'),
+          const SizedBox(height: 8),
+          _buildDetailRow('Ad:', item['name']?.toString() ?? 'N/A'),
+          const SizedBox(height: 8),
+          _buildDetailRow('Oluşturulma:', 'Şimdi'),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Get.back(),
+          child: const Text('Kapat'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 80,
+          child: Text(
+            label,
+            style: AppTextStyles.bodyText2.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: AppTextStyles.bodyText2.copyWith(
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
